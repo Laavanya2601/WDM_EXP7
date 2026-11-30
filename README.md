@@ -33,60 +33,121 @@ in a network of web pages based on the structure of the links between them.
 
 ### Program:
 
-```python
+```
 import numpy as np
 import matplotlib.pyplot as plt
 
+
 def hits_algorithm(adjacency_matrix, max_iterations=100, tol=1.0e-6):
+
     num_nodes = len(adjacency_matrix)
+
+    # Initialize authority and hub scores
     authority_scores = np.ones(num_nodes)
     hub_scores = np.ones(num_nodes)
-    
+
     for i in range(max_iterations):
+
         # Authority update
+        new_authority_scores = np.dot(
+            adjacency_matrix.T,
+            hub_scores
+        )
 
-             /*WRITE YOUR CODE HERE
-        
+        # Normalize authority scores
+        new_authority_scores = (
+            new_authority_scores /
+            np.linalg.norm(new_authority_scores)
+        )
+
         # Hub update
+        new_hub_scores = np.dot(
+            adjacency_matrix,
+            new_authority_scores
+        )
 
-             /*WRITE YOUR CODE HERE
-        
+        # Normalize hub scores
+        new_hub_scores = (
+            new_hub_scores /
+            np.linalg.norm(new_hub_scores)
+        )
+
         # Check convergence
+        authority_diff = np.linalg.norm(
+            new_authority_scores - authority_scores
+        )
 
-             /*WRITE YOUR CODE HERE
-        
-        if authority_diff < tol and hub_diff < tol:
-            break
-        
+        hub_diff = np.linalg.norm(
+            new_hub_scores - hub_scores
+        )
+
+        # Update scores
         authority_scores = new_authority_scores
         hub_scores = new_hub_scores
-    
+
+        if authority_diff < tol and hub_diff < tol:
+            break
+
     return authority_scores, hub_scores
 
-# Example adjacency matrix (replace this with your own data)
-# For simplicity, using a random adjacency matrix
+
+# 4-node adjacency matrix
+# If Node i has a link to Node j, value = 1
 adj_matrix = np.array([
-    [0, 1, 1],
-    [1, 0, 0],
-    [1, 0, 0]
+    [0, 1, 1, 0],
+    [0, 0, 1, 1],
+    [0, 0, 0, 1],
+    [1, 0, 1, 0]
 ])
+
 
 # Run HITS algorithm
 authority, hub = hits_algorithm(adj_matrix)
+
+
+# Display results
+print("HITS Algorithm Results")
+print("----------------------")
+
 for i in range(len(authority)):
-    print(f"Node {i}: Authority Score = {authority[i]:.4f}, Hub Score = {hub[i]:.4f}")
+    print(
+        f"Node {i}: "
+        f"Authority Score = {authority[i]:.4f}, "
+        f"Hub Score = {hub[i]:.4f}"
+    )
 
-# bar chart of authority vs hub scores
 
+# Bar chart of Authority vs Hub scores
 nodes = np.arange(len(authority))
 bar_width = 0.35
+
 plt.figure(figsize=(8, 6))
-plt.bar(nodes - bar_width/2, authority, bar_width, label='Authority', color='blue')
-plt.bar(nodes + bar_width/2, hub, bar_width, label='Hub', color='green')
+
+plt.bar(
+    nodes - bar_width / 2,
+    authority,
+    bar_width,
+    label='Authority',
+    color='blue'
+)
+
+plt.bar(
+    nodes + bar_width / 2,
+    hub,
+    bar_width,
+    label='Hub',
+    color='green'
+)
+
 plt.xlabel('Node')
 plt.ylabel('Scores')
 plt.title('Authority and Hub Scores for Each Node')
-plt.xticks(nodes, [f'Node {i}' for i in nodes])
+
+plt.xticks(
+    nodes,
+    [f'Node {i}' for i in range(len(authority))]
+)
+
 plt.legend()
 plt.tight_layout()
 plt.show()
@@ -94,4 +155,9 @@ plt.show()
 
 ### Output:
 
+<img width="1091" height="880" alt="image" src="https://github.com/user-attachments/assets/7c7c96e6-9a91-481f-bf31-1656e8391ff0" />
+
+
 ### Result:
+
+Thus, Link Analysis using HITS Algorithm in Python is successfully implemented.
